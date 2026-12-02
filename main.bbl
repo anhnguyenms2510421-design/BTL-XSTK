@@ -20,17 +20,14 @@
 \refsection{0}
   \datalist[entry]{none/global//global/global/global}
     \entry{nguyen2009xacsuat}{book}{}{}
-      \name{author}{2}{}{%
-        {{hash=b1b38dc7afd49ff3d3fbfdaecd014364}{%
-           family={Huy},
-           familyi={H\bibinitperiod},
-           given={Nguyễn\bibnamedelima Đình},
-           giveni={N\bibinitperiod\bibinitdelim Đ\bibinitperiod}}}%
-        {{hash=3cf752b7e3c373a59c47c8f844f50c6c}{%
-           family={Cấp},
-           familyi={C\bibinitperiod},
-           given={Đậu\bibnamedelima Thế},
-           giveni={Đ\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      \name{author}{1}{}{%
+        {{hash=0c32bd683a09ec85e64a13a4a168ff0a}{%
+           family={Đậu\bibnamedelimb Thế\bibnamedelima Cấp},
+           familyi={Đ\bibinitperiod\bibinitdelim T\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Nguyễn\bibnamedelimb Đình\bibnamedelima Huy},
+           giveni={N\bibinitperiod\bibinitdelim Đ\bibinitperiod\bibinitdelim H\bibinitperiod},
+           prefix={và},
+           prefixi={v\bibinitperiod}}}%
       }
       \list{location}{1}{%
         {Thành phố Hồ Chí Minh}%
@@ -38,14 +35,14 @@
       \list{publisher}{1}{%
         {Nhà xuất bản Đại học Quốc gia Thành phố Hồ Chí Minh}%
       }
-      \strng{namehash}{e341942d515118b20042c8adb0e205fb}
-      \strng{fullhash}{e341942d515118b20042c8adb0e205fb}
-      \strng{fullhashraw}{e341942d515118b20042c8adb0e205fb}
-      \strng{bibnamehash}{e341942d515118b20042c8adb0e205fb}
-      \strng{authorbibnamehash}{e341942d515118b20042c8adb0e205fb}
-      \strng{authornamehash}{e341942d515118b20042c8adb0e205fb}
-      \strng{authorfullhash}{e341942d515118b20042c8adb0e205fb}
-      \strng{authorfullhashraw}{e341942d515118b20042c8adb0e205fb}
+      \strng{namehash}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{fullhash}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{fullhashraw}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{bibnamehash}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{authorbibnamehash}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{authornamehash}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{authorfullhash}{0c32bd683a09ec85e64a13a4a168ff0a}
+      \strng{authorfullhashraw}{0c32bd683a09ec85e64a13a4a168ff0a}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}

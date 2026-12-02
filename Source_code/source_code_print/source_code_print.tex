@@ -391,9 +391,6 @@ n = 500
     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
    530.5   6388.3  11294.0  22564.6  17926.9 853012.7 
 > 
-> cat("\n=== 1.1 CI 95% cho trung binh phi giao hang ===\n")
-
-=== 1.1 CI 95% cho trung binh phi giao hang ===
 > x <- dat$delivery_charges
 > me_z <- qnorm(0.975) * sd(x) / sqrt(n)       
 > cat("mean =", mean(x), " sd =", sd(x), " sai so =", me_z, "\n")
@@ -401,9 +398,6 @@ mean = 76.6582  sd = 14.48146  sai so = 1.269333
 > cat("CI (z):", mean(x) - me_z, "-", mean(x) + me_z, "\n")
 CI (z): 75.38887 - 77.92753 
 > 
-> cat("\n=== 1.2 CI 95% cho ty le (cong thuc (10)) ===\n")
-
-=== 1.2 CI 95% cho ty le (cong thuc (10)) ===
 > for (v in c("is_expedited_delivery", "is_happy_customer")) {
 +   k <- sum(dat[[v]] == TRUE); p <- k / n
 +   e <- qnorm(0.975) * sqrt(p * (1 - p) / n)
@@ -413,9 +407,6 @@ CI (z): 75.38887 - 77.92753
 is_expedited_delivery : p = 0.498  CI = 0.4542 - 0.5418  (np = 249 , n(1-p) = 251 )
 is_happy_customer : p = 0.718  CI = 0.6786 - 0.7574  (np = 359 , n(1-p) = 141 )
 > 
-> cat("\n=== 2.1 Phi giao nhanh > giao thuong (z-test, cong thuc (11)) ===\n")
-
-=== 2.1 Phi giao nhanh > giao thuong (z-test, cong thuc (11)) ===
 > g1 <- dat$delivery_charges[dat$is_expedited_delivery == TRUE]
 > g0 <- dat$delivery_charges[dat$is_expedited_delivery == FALSE]
 > cat("mean:", mean(g1), mean(g0), " diff =", mean(g1) - mean(g0),
@@ -425,9 +416,6 @@ mean: 85.42522 67.96104  diff = 17.46419  sd: 13.61355 9.068867
 > cat("z0 =", z0, " p =", pnorm(z0, lower.tail = FALSE), "\n")
 z0 = 16.86784  p = 3.879417e-64 
 > 
-> cat("\n=== 2.2 So sanh hai ty le theo ma giam gia (cong thuc (12)) ===\n")
-
-=== 2.2 So sanh hai ty le theo ma giam gia (cong thuc (12)) ===
 > dat$has_coupon <- dat$coupon_discount > 0
 > for (v in c("is_happy_customer", "is_expedited_delivery")) {
 +   tab <- table(dat$has_coupon, dat[[v]] == TRUE)
@@ -472,9 +460,6 @@ sample estimates:
 0.4797980 0.5673077 
 
 > 
-> cat("\n=== 2.3 Tuong quan Pearson (cong thuc (7)-(8)) ===\n")
-
-=== 2.3 Tuong quan Pearson (cong thuc (7)-(8)) ===
 > for (v in c("distance_to_nearest_warehouse", "order_total", "coupon_discount")) {
 +   ct <- cor.test(dat[[v]], dat$delivery_charges)
 +   cat(v, ": Pearson r =", round(ct$estimate, 4), " p =", round(ct$p.value, 4), "\n")
@@ -485,9 +470,6 @@ coupon_discount : Pearson r = 0.004  p = 0.9293
 > cat("So don co khoang cach > 10 km:", sum(dat$distance_to_nearest_warehouse > 10), "\n")
 So don co khoang cach > 10 km: 9 
 > 
-> cat("\n=== 3. ANOVA season x nearest_warehouse ===\n")
-
-=== 3. ANOVA season x nearest_warehouse ===
 > m_aov <- aov(delivery_charges ~ season * nearest_warehouse, data = dat)
 > print(table(dat$season, dat$nearest_warehouse))        
         
@@ -516,8 +498,6 @@ group  11  6.4355 5.142e-10 ***
       488                      
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-> cat("Gia dinh doc lap: moi dong la mot don hang rieng, khong lap lai tren cung doi tuong.\n")
-Gia dinh doc lap: moi dong la mot don hang rieng, khong lap lai tren cung doi tuong.
 > print(summary(m_aov))
                           Df Sum Sq Mean Sq F value Pr(>F)    
 season                     3  27883    9294  59.679 <2e-16 ***
@@ -552,7 +532,7 @@ Winter-Summer  -8.62580996 -12.784816  -4.466804 0.0000008
 
 > 
 > png("interaction_plot.png")
-(*@\makebox[\linewidth]{\includegraphics[width=0.65\linewidth]{../../Image/Chapter_5/qqplot_anova.png}}@*)
+(*@\makebox[\linewidth]{\includegraphics[width=0.65\linewidth]{../../Image/Chapter_5/interaction_plot.png}}@*)
 > interaction.plot(dat$season, dat$nearest_warehouse, dat$delivery_charges, fun = mean,
 +                  col = c("blue", "red", "green"), lty = 1, lwd = 2,
 +                  xlab = "Season", ylab = "Mean Delivery Charges", trace.label = "Warehouse")
@@ -560,9 +540,6 @@ Winter-Summer  -8.62580996 -12.784816  -4.466804 0.0000008
 RStudioGD 
         2 
 > 
-> cat("\n=== 4. Hoi quy: mo hinh day du (7 bien) ===\n")
-
-=== 4. Hoi quy: mo hinh day du (7 bien) ===
 > lm_full <- lm(delivery_charges ~ distance_to_nearest_warehouse + order_total + coupon_discount +
 +                 season + nearest_warehouse + is_expedited_delivery + is_happy_customer, data = dat)
 > print(summary(lm_full))
@@ -625,14 +602,9 @@ Residual standard error: 5.851 on 491 degrees of freedom
 Multiple R-squared:  0.8394,	Adjusted R-squared:  0.8368 
 F-statistic: 320.8 on 8 and 491 DF,  p-value: < 2.2e-16
 
-> cat("Cong thuc:", deparse(formula(lm_opt)), "\n")
-Cong thuc: delivery_charges ~ coupon_discount + season + nearest_warehouse +      is_expedited_delivery + is_happy_customer 
 > cat("AIC day du =", AIC(lm_full), " AIC toi uu =", AIC(lm_opt), "\n")
 AIC day du = 3198.743  AIC toi uu = 3196.43 
 > 
-> cat("\n--- Gia dinh tren mo hinh cuoi ---\n")
-
---- Gia dinh tren mo hinh cuoi ---
 > print(vif(lm_opt))                                   
                           GVIF Df GVIF^(1/(2*Df))
 coupon_discount       1.005917  1        1.002954
@@ -689,9 +661,6 @@ Multiple R-squared:  0.6494,	Adjusted R-squared:  0.6466
 F-statistic: 229.2 on 4 and 495 DF,  p-value: < 2.2e-16
 
 > 
-> cat("\n=== 5. Train/Test ===\n")
-
-=== 5. Train/Test ===
 > evaluate <- function(fml, seed = 42) {
 +   set.seed(seed)
 +   idx   <- sample(seq_len(n), size = floor(0.8 * n))
